@@ -62,19 +62,21 @@ class App {
         this._scene.add(light);
     }
 
-    _setupModel() {
-        
+    _setupModel() {        
         //const geometry = new THREE.BoxGeometry(1, 1, 1);// 정육면체 생성
         //const geometry = new THREE.CircleGeometry(1, 16, 0, Math.PI/2); // 원 생성
         //const geometry = new THREE.ConeGeometry(1, 3, 8); // 콘 생성
-        const geometry = new THREE.CylinderGeometry(); // 콘 생성
+        //const geometry = new THREE.CylinderGeometry(); // 원기둥 생성
+        //const geometry = new THREE.SphereGeometry(1, 32, 32); // 구 생성
+        //const geometry = new THREE.RingGeometry(); // 구 생성
+        //const geometry = new THREE.PlaneGeometry(); // 구 생성
+        const geometry = new THREE.TorusGeometry(1, 0.4, 16, 100); // 구 생성
         const fillMaterial = new THREE.MeshPhongMaterial({color: 0x515151}); // 파란색 재질
         const cube = new THREE.Mesh( geometry, fillMaterial);
 
         const lineMaterial = new THREE.LineBasicMaterial({ color: 0xffff00 });
         const line = new THREE.LineSegments(
             new THREE.WireframeGeometry(geometry), lineMaterial);
-        
 
         const group = new THREE.Group();
         group.add(cube);
